@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VídeoQueVende — Vídeos UGC e Edição com IA para TikTok Shop, Reels e Shorts</title>
+<meta name="description" content="Vídeos de produto (UGC) e edição profissional com IA para TikTok Shop, Reels e Shorts. A partir do seu material real — a IA nunca altera o seu produto. Pacotes a partir de R$ 247.">
+<meta property="og:title" content="VídeoQueVende — Vídeos UGC e Edição com IA">
+<meta property="og:description" content="Vídeos de produto e edição para TikTok Shop, Reels e Shorts, a partir do seu material real. A IA nunca altera o seu produto.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<style>
+  :root{
+    --bg:#0c0d12; --bg2:#12131c; --card:#171826; --card2:#1d1e30;
+    --txt:#f2f2f5; --mut:#a7a8b8; --line:#262740;
+    --acc:#ff4d6d; --acc2:#7c5cff; --wa:#22c064; --gold:#ffb020;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(12,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+  .logo span{color:var(--acc)}
+  .bar .cta-top{background:var(--wa);color:#04160b;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:.92rem}
+  /* hero */
+  .hero{padding:52px 0 40px;text-align:center;background:radial-gradient(720px 340px at 50% -60px,rgba(124,92,255,.28),transparent 70%),radial-gradient(560px 300px at 85% 0,rgba(255,77,109,.16),transparent 70%)}
+  .kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,176,32,.4);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:2.15rem;line-height:1.15;letter-spacing:-.02em;max-width:720px;margin:0 auto 14px}
+  h1 .hl{color:var(--acc)}
+  .sub{color:var(--mut);max-width:620px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;font-size:1rem;border:1px solid transparent;cursor:pointer}
+  .btn-wa{background:var(--wa);color:#04160b}
+  .btn-ghost{background:transparent;color:var(--txt);border-color:var(--line)}
+  .btn-stripe{background:var(--acc2);color:#fff}
+  .hero-note{margin-top:18px;color:var(--mut);font-size:.9rem}
+  .hero-note strong{color:var(--txt)}
+  /* sections */
+  section{padding:44px 0}
+  h2{font-size:1.55rem;letter-spacing:-.01em;margin-bottom:8px}
+  .lead{color:var(--mut);margin-bottom:26px;max-width:640px}
+  /* proof */
+  .proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .proof{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;display:block}
+  .proof img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--card2)}
+  .proof .p-body{padding:14px 16px}
+  .proof .p-plat{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+  .proof h3{font-size:1rem;margin:4px 0 6px}
+  .proof .p-num{color:var(--gold);font-weight:800}
+  .proof .p-desc{color:var(--mut);font-size:.9rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:1.45rem;color:var(--txt)}
+  .stat span{color:var(--mut);font-size:.85rem}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h3{font-size:1.02rem;margin-bottom:6px}
+  .step p{color:var(--mut);font-size:.93rem}
+  /* offers */
+  .offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .offer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .offer.featured{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+  .offer .tag{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,77,109,.15);color:var(--acc);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .offer .tag.alt{background:rgba(124,92,255,.18);color:#b7a6ff}
+  .offer h3{font-size:1.15rem;margin-bottom:4px}
+  .offer .price{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+  .offer .price small{font-size:.95rem;color:var(--mut);font-weight:600}
+  .offer .per{color:var(--mut);font-size:.9rem;margin-bottom:14px}
+  .offer ul{list-style:none;margin-bottom:20px}
+  .offer li{padding:5px 0 5px 24px;position:relative;color:var(--mut);font-size:.94rem}
+  .offer li::before{content:"✓";position:absolute;left:0;color:var(--wa);font-weight:800}
+  .offer .ctas{margin-top:auto;display:grid;gap:9px}
+  .offer .btn{justify-content:center;padding:12px 14px;font-size:.96rem}
+  .group-title{font-size:1.15rem;margin:30px 0 14px;color:var(--txt)}
+  .group-title:first-of-type{margin-top:0}
+  /* guarantee */
+  .guarantee{background:linear-gradient(135deg,rgba(34,192,100,.14),rgba(124,92,255,.12));border:1px solid rgba(34,192,100,.4);border-radius:var(--radius);padding:26px;text-align:center}
+  .guarantee h2{margin-bottom:8px}
+  .guarantee p{color:var(--mut);max-width:600px;margin:0 auto}
+  .guarantee p strong{color:var(--txt)}
+  /* partners */
+  .partners{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .partners-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0 22px}
+  .partners-grid div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .partners-grid b{display:block;margin-bottom:5px}
+  .partners-grid p{color:var(--mut);font-size:.92rem}
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--acc);font-weight:800}
+  details[open ] summary::after{content:"–"}
+  details p{color:var(--mut);margin-top:10px;font-size:.95rem}
+  /* lead form */
+  .leadbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .leadbox form{display:grid;gap:12px;margin-top:16px}
+  .leadbox label{font-size:.88rem;color:var(--mut);display:grid;gap:6px}
+  .leadbox input,.leadbox select{background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px 14px;font-size:1rem;width:100%}
+  .leadbox .fine{color:var(--mut);font-size:.82rem}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .cols{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+  footer a{color:var(--mut)}
+  .float-wa{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--wa);color:#04160b;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:.95rem}
+  @media (max-width:560px){
+    h1{font-size:1.75rem}
+    .hero{padding:38px 0 30px}
+    section{padding:34px 0}
+    .bar .cta-top{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">Vídeo<span>Que</span>Vende</a>
+    <a class="cta-top" data-wa data-msg="Olá! Vi a página da VídeoQueVende e quero saber mais sobre os vídeos para a minha loja/marca." href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">UGC · Edição · TikTok Shop · Reels · Shorts</span>
+    <h1>Vídeos de produto que vendem a sua peça <span class="hl">do jeito que ela é</span></h1>
+    <p class="sub">Produzimos vídeos UGC e edição profissional com IA a partir do <strong>seu material real</strong> — fotos e vídeos das suas peças. Gancho nos primeiros 3 segundos, legenda queimada e CTA pro seu link. <strong>A IA nunca altera o seu produto.</strong></p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" data-wa data-msg="Olá! Vi a página da VídeoQueVende e quero saber mais sobre os vídeos para a minha loja/marca." href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn btn-ghost" href="#ofertas">Ver pacotes e preços</a>
+    </div>
+    <p class="hero-note">Pacotes a partir de <strong>R$ 247</strong> · Amostra de 5s do seu produto antes de fechar · Entrega do Teste em até <strong>72h úteis</strong> após o material completo</p>
+  </div>
+</div>
+
+<!-- PROVAS -->
+<section id="provas">
+  <div class="wrap">
+    <h2>Trabalho publicado, com número público</h2>
+    <p class="lead">Nada de print editado: os vídeos abaixo estão no ar, nos canais oficiais. Clique e confira você mesmo.</p>
+    <div class="proof-grid">
+      <a class="proof" href="https://www.tiktok.com/@proibidocontar7/video/7719937151718198548" target="_blank" rel="noopener">
+        <div class="p-body">
+          <span class="p-plat">TikTok Shop · vídeo de produto</span>
+          <h3>Vídeo de venda com produto vinculado</h3>
+          <p class="p-desc">O formato exato do serviço: gancho nos 3 primeiros segundos, produto fiel ao anúncio, narração, legenda e CTA para o link da peça.</p>
+        </div>
+      </a>
+      <a class="proof" href="https://youtube.com/shorts/2SllAr8SumI" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/2SllAr8SumI/hqdefault.jpg" alt="Miniatura do vídeo Lobisomem — parte 1, do canal Proibido Contar" loading="lazy">
+        <div class="p-body">
+          <span class="p-plat">YouTube · produção da casa</span>
+          <h3>Lobisomem — parte 1</h3>
+          <p class="p-desc"><span class="p-num">1.511 views</span> — vídeo vertical produzido na nossa esteira diária, com o mesmo padrão de gancho, legenda e conferência frame a frame dos pacotes de cliente.</p>
+        </div>
+      </a>
+      <a class="proof" href="https://youtube.com/shorts/R1IXMNGzipg" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/R1IXMNGzipg/hqdefault.jpg" alt="Miniatura do vídeo Saci — parte 1, do canal Proibido Contar" loading="lazy">
+        <div class="p-body">
+          <span class="p-plat">YouTube · produção da casa</span>
+          <h3>Saci — parte 1</h3>
+          <p class="p-desc"><span class="p-num">1.245 views e +21 inscritos</span> num único vídeo — retenção construída com novidade a cada poucos segundos, do primeiro frame ao loop final.</p>
+        </div>
+      </a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3 vídeos/dia</b><span>produção diária publicada no canal Proibido Contar</span></div>
+      <div class="stat"><b>72h úteis</b><span>prazo do pacote Teste após o material completo</span></div>
+      <div class="stat"><b>5 segundos</b><span>de amostra do seu produto antes de você fechar</span></div>
+      <div class="stat"><b>Frame a frame</b><span>conferência de qualidade antes de toda entrega</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="lead">Você não grava nada e não precisa aparecer. O material é seu; a produção é nossa.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Você envia o material</h3><p>Fotos e vídeos reais das suas peças (ou o vídeo bruto/live, no caso da edição). Te passamos um checklist simples do que enviar.</p></div>
+      <div class="step"><div class="n">2</div><h3>Amostra de 5 segundos</h3><p>Antes de fechar, você recebe um trecho de 5s produzido a partir do <strong>seu</strong> produto, pra conferir a fidelidade. A IA não inventa cor, tamanho nem estampa.</p></div>
+      <div class="step"><div class="n">3</div><h3>Produção e conferência</h3><p>Roteiro com gancho nos 3s, edição, legenda queimada e CTA. Cada vídeo passa por conferência frame a frame antes de sair.</p></div>
+      <div class="step"><div class="n">4</div><h3>Entrega pronta pra postar</h3><p>Arquivos no formato certo de cada plataforma (TikTok Shop, Reels, Shorts), entregues por link. É baixar e publicar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTAS -->
+<section id="ofertas">
+  <div class="wrap">
+    <h2>Pacotes e preços</h2>
+    <p class="lead">Preço fechado, sem surpresa. Pagamento por cartão no link seguro ou por Pix direto no WhatsApp.</p>
+
+    <h3 class="group-title">Vídeos UGC de produto (nós produzimos do seu material)</h3>
+    <div class="offer-grid">
+
+      <div class="offer featured">
+        <span class="tag">Comece por aqui</span>
+        <h3>Teste UGC</h3>
+        <div class="price">R$ 297</div>
+        <p class="per">5 vídeos de produto · pagamento único</p>
+        <ul>
+          <li>5 vídeos verticais de 20–45s</li>
+          <li>Gancho nos primeiros 3 segundos</li>
+          <li>Legenda queimada e CTA pro seu link</li>
+          <li>Formato TikTok Shop, Reels e Shorts</li>
+          <li>Entrega em até 72h úteis após o material</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-stripe" href="https://buy.stripe.com/28E4gy6242yZcCF226ds407" target="_blank" rel="noopener">Pagar com cartão</a>
+          <a class="btn btn-wa" data-wa data-msg="Olá! Quero o Teste UGC de 5 vídeos (R$ 297) da VídeoQueVende. Pode me passar os próximos passos?" href="#" target="_blank" rel="noopener">Fechar pelo WhatsApp (Pix)</a>
+        </div>
+      </div>
+
+      <div class="offer">
+        <span class="tag alt">Recorrente</span>
+        <h3>Mensal UGC</h3>
+        <div class="price">R$ 797<small>/mês</small></div>
+        <p class="per">20 vídeos de produto por mês</p>
+        <ul>
+          <li>20 vídeos verticais de 20–45s no mês</li>
+          <li>Mesmo padrão do Teste, em volume</li>
+          <li>Calendário de postagem contínuo</li>
+          <li>Fila prioritária de produção</li>
+          <li>Ideal pra loja com giro de peças</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-stripe" href="https://buy.stripe.com/aFadR8gGIc9z8mpgX0ds409" target="_blank" rel="noopener">Pagar com cartão</a>
+          <a class="btn btn-wa" data-wa data-msg="Olá! Quero o plano Mensal UGC de 20 vídeos (R$ 797/mês) da VídeoQueVende. Pode me passar os próximos passos?" href="#" target="_blank" rel="noopener">Fechar pelo WhatsApp (Pix)</a>
+        </div>
+      </div>
+
+      <div class="offer">
+        <span class="tag alt">Para anúncios</span>
+        <h3>UGC para Anúncios</h3>
+        <div class="price">R$ 447</div>
+        <p class="per">3 criativos · pagamento único</p>
+        <ul>
+          <li>3 criativos em vídeo pro seu anúncio</li>
+          <li>Ângulos de gancho diferentes</li>
+          <li>Feitos pra rodar em tráfego pago</li>
+          <li>Legenda queimada e CTA direto</li>
+          <li>Produto fiel ao anúncio, sempre</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-stripe" href="https://buy.stripe.com/14AfZg768c9zeKNcGKds40a" target="_blank" rel="noopener">Pagar com cartão</a>
+          <a class="btn btn-wa" data-wa data-msg="Olá! Quero o pacote UGC para Anúncios — 3 criativos (R$ 447) da VídeoQueVende. Pode me passar os próximos passos?" href="#" target="_blank" rel="noopener">Fechar pelo WhatsApp (Pix)</a>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 class="group-title">Edição &amp; Cortes (você já tem o material gravado)</h3>
+    <div class="offer-grid">
+
+      <div class="offer">
+        <span class="tag">Entrada</span>
+        <h3>Edição — Entrada</h3>
+        <div class="price">R$ 247</div>
+        <p class="per">10 vídeos editados · pagamento único</p>
+        <ul>
+          <li>Corte por fala e por tempo (sem enrolação)</li>
+          <li>Legendas queimadas sincronizadas</li>
+          <li>Gancho nos primeiros 3 segundos</li>
+          <li>Formato por plataforma (9:16, 16:9, 1:1)</li>
+          <li>Até 2 rodadas de ajuste por vídeo</li>
+          <li>Entrega em até 72h úteis</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-stripe" href="https://buy.stripe.com/6oU8wObmogpP1Y136ads408" target="_blank" rel="noopener">Pagar com cartão</a>
+          <a class="btn btn-wa" data-wa data-msg="Olá! Quero a Edição Entrada — 10 vídeos editados (R$ 247) da VídeoQueVende. Pode me passar os próximos passos?" href="#" target="_blank" rel="noopener">Fechar pelo WhatsApp (Pix)</a>
+        </div>
+      </div>
+
+      <div class="offer featured">
+        <span class="tag">Melhor custo por vídeo</span>
+        <h3>Edição — Mensal</h3>
+        <div class="price">R$ 597<small>/mês</small></div>
+        <p class="per">20 vídeos editados por mês</p>
+        <ul>
+          <li>20 vídeos editados no mês</li>
+          <li>Fila prioritária</li>
+          <li>Legendas queimadas e gancho de 3s</li>
+          <li>Formatos por plataforma inclusos</li>
+          <li>Até 2 rodadas de ajuste por vídeo</li>
+          <li>Pra quem posta todo dia</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-stripe" href="https://buy.stripe.com/3cI8wO9egc9z325fSWds40c" target="_blank" rel="noopener">Pagar com cartão</a>
+          <a class="btn btn-wa" data-wa data-msg="Olá! Quero a Edição Mensal — 20 vídeos/mês (R$ 597/mês) da VídeoQueVende. Pode me passar os próximos passos?" href="#" target="_blank" rel="noopener">Fechar pelo WhatsApp (Pix)</a>
+        </div>
+      </div>
+
+      <div class="offer">
+        <span class="tag alt">De live pra corte</span>
+        <h3>Cortes de Live</h3>
+        <div class="price">R$ 247</div>
+        <p class="per">10 cortes · pagamento único</p>
+        <ul>
+          <li>10 cortes dos melhores momentos da live</li>
+          <li>Recorte vertical pronto pra Shorts/Reels</li>
+          <li>Legenda queimada</li>
+          <li>Gancho reposicionado pro início</li>
+          <li>Sua live rendendo a semana inteira</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-stripe" href="https://buy.stripe.com/cNi7sK2PSflL5adeOSds40b" target="_blank" rel="noopener">Pagar com cartão</a>
+          <a class="btn btn-wa" data-wa data-msg="Olá! Quero o pacote Cortes de Live — 10 cortes (R$ 247) da VídeoQueVende. Pode me passar os próximos passos?" href="#" target="_blank" rel="noopener">Fechar pelo WhatsApp (Pix)</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="guarantee">
+      <h2>Nossa garantia: a IA nunca altera o seu produto</h2>
+      <p>Trabalhamos <strong>a partir das suas fotos e vídeos reais</strong>. Nada de cor trocada, tamanho inventado ou estampa diferente da peça que o cliente vai receber. É essa fidelidade que protege a sua loja de devolução e reclamação — e é por isso que você vê a <strong>amostra de 5 segundos do seu produto</strong> antes de fechar qualquer pacote.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARCEIROS -->
+<section id="parceiros" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Para agências e parceiros (white-label)</h2>
+    <p class="lead">Sua agência vende o vídeo; nós produzimos com a sua marca na frente. Regra simples e fechada:</p>
+    <div class="partners">
+      <div class="partners-grid">
+        <div><b>Você paga a tabela pública</b><p>Os mesmos pacotes e preços desta página, sem taxa extra de parceria e sem mensalidade.</p></div>
+        <div><b>Você revende pelo seu preço</b><p>O preço pro seu cliente é você quem define. A diferença entre a nossa tabela e o seu preço é 100% sua.</p></div>
+        <div><b>Entrega white-label</b><p>Arquivos limpos, prontos pra você entregar como produção da sua agência. Seu cliente não precisa saber da gente.</p></div>
+      </div>
+      <a class="btn btn-wa" data-wa data-msg="Olá! Sou de uma agência e quero conversar sobre a parceria white-label da VídeoQueVende (produção de vídeos UGC e edição)." href="#" target="_blank" rel="noopener">Conversar sobre parceria</a>
+    </div>
+  </div>
+</section>
+
+<section id="fiverr">
+  <div class="wrap">
+    <h2>Prefere contratar em dólar, pela plataforma?</h2>
+    <p class="lead">Também atendemos pelo Fiverr (USD), com a proteção da plataforma:</p>
+    <p>
+      <a href="https://www.fiverr.com/videoquevende/create-ai-ugc-video-ads-for-tiktok-shop-and-reels" target="_blank" rel="noopener">Vídeos UGC com IA para TikTok Shop e Reels — a partir de US$ 35</a><br>
+      <a href="https://www.fiverr.com/videoquevende/edit-your-tiktok-reels-and-shorts-with-hooks-and-captions" target="_blank" rel="noopener">Edição de Shorts, Reels e TikTok com ganchos e legendas — a partir de US$ 35</a>
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="lead">As dúvidas que ouvimos de toda loja e criador antes de fechar.</p>
+    <details>
+      <summary>A IA vai mudar o meu produto?</summary>
+      <p>Não. Essa é a regra nº 1 do serviço: produzimos a partir do seu material real e a IA nunca altera cor, tamanho, estampa ou qualquer característica da peça. Antes de fechar, você recebe um trecho de 5 segundos do seu produto pra conferir a fidelidade.</p>
+    </details>
+    <details>
+      <summary>Preciso gravar ou aparecer nos vídeos?</summary>
+      <p>Não. Você envia fotos e vídeos das peças que já tem (ou o material bruto, no caso da edição) e a produção inteira é nossa: roteiro, edição, legenda e CTA.</p>
+    </details>
+    <details>
+      <summary>Qual é o prazo de entrega?</summary>
+      <p>O pacote Teste é entregue em até 72h úteis depois que recebemos o material completo. Os pacotes mensais seguem fila prioritária com calendário combinado no fechamento.</p>
+    </details>
+    <details>
+      <summary>Como pago?</summary>
+      <p>Por cartão, no link seguro de pagamento de cada pacote (Stripe), ou por Pix direto, fechando pelo WhatsApp. Sem contrato de fidelidade nos pacotes únicos.</p>
+    </details>
+    <details>
+      <summary>Já tenho vídeos gravados. Vocês só editam?</summary>
+      <p>Sim — é a frente Edição &amp; Cortes: cortamos por fala e por tempo, queimamos legendas, criamos o gancho dos 3 primeiros segundos e entregamos no formato de cada plataforma, com até 2 rodadas de ajuste por vídeo.</p>
+    </details>
+    <details>
+      <summary>Vocês garantem vendas ou visualizações?</summary>
+      <p>Não — e desconfie de quem garante. O que garantimos é o entregável: vídeos no padrão publicado nesta página, com gancho, legenda, CTA e o seu produto fiel ao real. Resultado de venda depende do seu produto, preço e tráfego.</p>
+    </details>
+    <details>
+      <summary>Sou agência. Como funciona a parceria?</summary>
+      <p>Você paga a tabela pública desta página e revende pelo preço que quiser, ficando com a diferença. A entrega é white-label: arquivos limpos pra você entregar como produção sua. Chama no WhatsApp na seção Parceiros.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CAPTURA / DIAGNÓSTICO -->
+<section id="contato" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="leadbox">
+      <h2>Diagnóstico de gancho — gratuito</h2>
+      <p class="lead" style="margin-bottom:0">Manda seus dados que a gente te chama no WhatsApp: você envia fotos de uma peça e dizemos, sem compromisso, qual gancho usaríamos nela.</p>
+      <!--
+        CAPTURA DE LEADS — estado atual (22/12/2026):
+        Formulário visual funcional via WhatsApp (o envio monta a mensagem e abre o wa.me).
+        PENDÊNCIA: criar o formulário no HubSpot (Forms) e substituir este bloco pelo embed oficial,
+        gravando direto no CRM. Slot reservado: #hubspot-form-slot (abaixo do form).
+        NÃO existe endpoint público documentado nas fontes até aqui — não inventar.
+      -->
+      <form id="lead-form">
+        <label>Seu nome
+          <input id="lead-nome" name="nome" type="text" autocomplete="name" placeholder="Como te chamamos?">
+        </label>
+        <label>Seu WhatsApp
+          <input id="lead-whats" name="whatsapp" type="tel" autocomplete="tel" placeholder="(11) 90000-0000">
+        </label>
+        <label>O que você procura?
+          <select id="lead-interesse" name="interesse">
+            <option value="Diagnóstico de gancho gratuito">Diagnóstico de gancho gratuito</option>
+            <option value="Teste UGC — 5 vídeos (R$ 297)">Teste UGC — 5 vídeos (R$ 297)</option>
+            <option value="Mensal UGC — 20 vídeos (R$ 797/mês)">Mensal UGC — 20 vídeos (R$ 797/mês)</option>
+            <option value="UGC para Anúncios — 3 criativos (R$ 447)">UGC para Anúncios — 3 criativos (R$ 447)</option>
+            <option value="Edição Entrada — 10 vídeos (R$ 247)">Edição Entrada — 10 vídeos (R$ 247)</option>
+            <option value="Edição Mensal — 20 vídeos (R$ 597/mês)">Edição Mensal — 20 vídeos (R$ 597/mês)</option>
+            <option value="Cortes de Live — 10 cortes (R$ 247)">Cortes de Live — 10 cortes (R$ 247)</option>
+            <option value="Parceria white-label (agência)">Parceria white-label (agência)</option>
+          </select>
+        </label>
+        <button class="btn btn-wa" type="submit" style="justify-content:center">Enviar e falar no WhatsApp</button>
+        <p class="fine">Ao enviar, você é direcionado ao WhatsApp com a mensagem pronta. Sem spam e sem compromisso.</p>
+      </form>
+      <div id="hubspot-form-slot" hidden></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong style="color:var(--txt)">VídeoQueVende</strong><br>
+      Vídeos UGC e edição com IA para TikTok Shop, Reels e Shorts.<br>
+      Produção diária publicada no canal <a href="https://www.youtube.com/@ProibidoContar" target="_blank" rel="noopener">@ProibidoContar</a> (YouTube) · <a href="https://www.tiktok.com/@proibidocontar7" target="_blank" rel="noopener">@proibidocontar7</a> (TikTok).
+    </div>
+    <div>
+      <a href="#ofertas">Pacotes e preços</a><br>
+      <a href="#parceiros">Parceiros</a><br>
+      <a href="#faq">Perguntas frequentes</a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" data-wa data-msg="Olá! Vi a página da VídeoQueVende e quero saber mais sobre os vídeos para a minha loja/marca." href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+(function(){
+  var NUMERO = "5511950513419"; // WhatsApp público de cadastros da VídeoQueVende
+  // Origem do clique (B2B, IG, Fiverr, canal...) entra na conversa pra medir qual frente gera interessado
+  var params = new URLSearchParams(window.location.search);
+  var origem = params.get("utm_source") || params.get("origem") || "";
+  function linkWA(msg){
+    var texto = msg;
+    if (origem) texto += "\n(origem: " + origem + ")";
+    return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
+  }
+  document.querySelectorAll("[data-wa]").forEach(function(el){
+    el.setAttribute("href", linkWA(el.getAttribute("data-msg") || "Olá! Vi a página da VídeoQueVende."));
+  });
+  var form = document.getElementById("lead-form");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nome = document.getElementById("lead-nome").value.trim();
+    var whats = document.getElementById("lead-whats").value.trim();
+    var interesse = document.getElementById("lead-interesse").value;
+    var msg = "Olá! Vim pela página da VídeoQueVende.\n" +
+              "Nome: " + (nome || "-") + "\n" +
+              "Meu WhatsApp: " + (whats || "-") + "\n" +
+              "Interesse: " + interesse;
+    window.open(linkWA(msg), "_blank");
+  });
+})();
+</script>
+</body>
+</html>
