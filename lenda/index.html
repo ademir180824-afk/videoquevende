@@ -11,131 +11,137 @@
 <meta property="og:url" content="https://ademir180824-afk.github.io/videoquevende/lenda/">
 <link rel="icon" href="../assets/favicon.png">
 <!--
-DIREÇÃO (5 linhas)
+DIREÇÃO v2 (reescrita após Ademir reprovar a v1: "visual de IA")
 1. Produto: vídeo de conto de folclore sob encomenda em que a criança vira protagonista — presente de aniversário.
-2. Caráter: mágico, quente, de fogueira.
-3. Mundo: a mata à noite e a página de um livro de histórias.
-4. Momento: o hero (cena da mata + título com o nome dentro da lenda) e o card da oferta.
-5. Assinatura: o título da história traz o nome da criança — "O Curupira e a Helena" — repetido no hero e no card.
-Energia: vívida.
+2. Caráter: impresso, quente, de livro antigo de histórias.
+3. Mundo: a página de um livro ilustrado — papel creme, tinta verde-mata, ocre de ilustração.
+4. Momento: a CAPA (verde fechado, moldura dupla de livro, título com o nome dentro da lenda) e a PLACA do primeiro vídeo real (Gabriella).
+5. Assinatura: capítulos numerados como num livro + o título da história sempre com o nome da criança.
+Banido e removido da v1: brilho radial, chips em pílula, caixa tracejada, hero escuro genérico, grade de cards.
+Energia: calma de livro, com a capa vívida.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,800;1,9..144,550&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1a13;
-  --surface:#16241b;
-  --elevated:#1d2f23;
-  --ink:#f2ead9;
-  --ink-2:#c9bfa9;
-  --ink-3:#8f9a8b;
-  --accent:#e8a33d;
-  --accent-ink:#241703;
-  --line:rgba(242,234,217,.09);
-  --sh-1:0 1px 2px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.25);
-  --sh-2:0 2px 6px rgba(0,0,0,.4), 0 14px 34px rgba(0,0,0,.35);
-  --r-btn:10px; --r-card:16px;
+  --paper:#f4ecd9;
+  --paper-2:#ede2c8;
+  --ink:#22301f;
+  --ink-2:#55604e;
+  --ink-3:#8a8a74;
+  --green:#1d3320;
+  --green-2:#274631;
+  --ocre:#b57a1d;
+  --ocre-claro:#e3aa4a;
+  --line:rgba(34,48,31,.16);
+  --r-btn:8px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:var(--accent-ink)}
+body{background:var(--paper);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ocre);color:#fff8ea}
 img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:680px;margin:0 auto;padding:0 20px}
-h1,h2{font-family:"Fraunces",serif;font-weight:700;line-height:1.06;text-wrap:balance}
-h2{font-size:27px;margin-bottom:12px}
-section{padding:44px 0}
-.lead{color:var(--ink-2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 22px;border-radius:var(--r-btn);font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.wrap{max-width:660px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Fraunces",serif;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:var(--r-btn);font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent}
 .btn:active{transform:translateY(1px)}
-.btn-wa{background:var(--accent);color:var(--accent-ink);box-shadow:var(--sh-1)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ocre);outline-offset:2px}
 
-/* HERO */
-.hero{padding:52px 0 40px;background:
-  radial-gradient(120% 60% at 50% -10%, rgba(232,163,61,.16), transparent 60%),
-  linear-gradient(180deg,#12241a 0%, var(--bg) 90%)}
-.hero .kicker{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:14px}
-.hero h1{font-size:39px;margin-bottom:14px}
-.hero h1 .nome{color:var(--accent)}
-.hero .sub{color:var(--ink-2);font-size:18px;margin-bottom:26px;max-width:34ch}
-.hero .cta-row{display:flex;flex-direction:column;gap:10px}
-.hero .micro{color:var(--ink-3);font-size:14px;margin-top:14px}
+/* ---------- CAPA ---------- */
+.capa{background:var(--green);color:#f1e8d2;padding:26px 16px 40px}
+.capa-frame{border:1px solid rgba(227,170,74,.55);outline:1px solid rgba(227,170,74,.28);outline-offset:5px;max-width:660px;margin:0 auto;padding:38px 24px 34px;text-align:center}
+.capa .marca{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:var(--ocre-claro);margin-bottom:26px}
+.capa h1{font-size:37px;font-weight:800;line-height:1.08;margin-bottom:16px}
+.capa h1 .nome{font-style:italic;font-weight:550;color:var(--ocre-claro)}
+.capa .sub{color:#d9cfb4;font-size:17.5px;max-width:36ch;margin:0 auto 28px}
+.btn-ocre{background:var(--ocre);color:#fff8ea}
+.btn-linha{background:transparent;color:#f1e8d2;border-color:rgba(241,232,210,.4)}
+.capa .cta-row{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto}
+.capa .micro{margin-top:20px;font-size:14px;color:#a9b39b}
 
-/* PROVA */
-.prova-grid{display:grid;gap:14px;margin-top:18px}
-.prova-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;text-decoration:none;box-shadow:var(--sh-1)}
-.prova-card img{aspect-ratio:16/9;object-fit:cover;width:100%}
-.prova-card .pc-body{padding:14px 16px}
-.prova-card .pc-t{font-weight:700}
-.prova-card .pc-s{color:var(--ink-3);font-size:14px}
-.slot{border:1px dashed rgba(232,163,61,.45);border-radius:var(--r-card);padding:20px 16px;color:var(--ink-2);background:rgba(232,163,61,.05)}
-.slot strong{color:var(--accent)}
+/* ---------- CAPÍTULOS ---------- */
+section{padding:46px 0 8px}
+.cap{font-family:"Fraunces",serif;font-style:italic;color:var(--ocre);font-size:15.5px;margin-bottom:6px}
+h2{font-size:28px;font-weight:650;line-height:1.15;margin-bottom:14px}
+.lead{color:var(--ink-2);font-size:17.5px}
+.lead .inicial{font-family:"Fraunces",serif;font-weight:800;font-size:52px;float:left;line-height:.82;padding:5px 10px 0 0;color:var(--green)}
 
-/* PASSOS */
-.passos{display:grid;gap:12px;margin-top:18px}
-.passo{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px}
-.passo .n{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
-.passo .p-t{font-weight:700}
-.passo .p-s{color:var(--ink-2);font-size:15px}
+/* placas (ilustrações reais) */
+.placa{margin-top:22px}
+.placa .moldura{border:1px solid var(--line);padding:8px;background:#fbf6e9}
+.placa img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.placa figcaption{font-size:14px;color:var(--ink-2);margin-top:9px}
+.placa figcaption b{color:var(--ink)}
+.placa a{text-decoration:none}
+.placa-demo{max-width:336px;margin-left:auto;margin-right:auto}
+.placa-demo iframe{width:100%;aspect-ratio:9/16;border:0;display:block;background:var(--green)}
 
-/* LENDAS */
-.lendas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.lenda{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 15px;font-size:15px}
-.lenda b{color:var(--accent);font-weight:700}
+/* passos, como texto corrido numerado */
+.passos{margin-top:20px;border-top:1px solid var(--line)}
+.passo{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.passo .n{font-family:"Fraunces",serif;font-weight:800;font-size:30px;color:var(--ocre);line-height:1;min-width:34px}
+.passo .p-t{font-weight:700;font-family:"Fraunces",serif;font-size:19px;margin-bottom:2px}
+.passo .p-s{color:var(--ink-2);font-size:15.5px}
 
-/* OFERTA */
-.oferta-card{background:var(--elevated);border:1px solid rgba(232,163,61,.35);border-radius:20px;padding:24px 20px;box-shadow:var(--sh-2)}
-.oferta-card .o-t{font-family:"Fraunces",serif;font-size:21px;font-weight:700;margin-bottom:4px}
-.oferta-card .o-s{color:var(--ink-2);font-size:15px;margin-bottom:18px}
-.preco{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.preco .valor{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-.preco .cond{color:var(--ink-3);font-size:14px}
-.inclui{list-style:none;margin:16px 0 20px;display:grid;gap:9px}
-.inclui li{padding-left:26px;position:relative;color:var(--ink-2);font-size:15.5px}
-.inclui li::before{content:"";position:absolute;left:2px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.inclui li b{color:var(--ink)}
-.oferta-card .cta-row{display:flex;flex-direction:column;gap:10px}
-.vagas{margin-top:14px;color:var(--accent);font-size:14.5px;font-weight:700}
-.garantia{margin-top:10px;color:var(--ink-3);font-size:14px}
+/* sumário de lendas */
+.sumario{margin-top:18px}
+.sumario .linha{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sumario .linha .l-nome{font-family:"Fraunces",serif;font-weight:650;font-size:19px;white-space:nowrap}
+.sumario .linha .pontos{flex:1;border-bottom:2px dotted rgba(34,48,31,.35);transform:translateY(-4px)}
+.sumario .linha .l-desc{color:var(--ink-2);font-size:14.5px;text-align:right}
 
-/* FAQ */
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;margin-top:10px}
-.faq summary{font-weight:700;cursor:pointer;list-style:none;min-height:28px}
-.faq summary::-webkit-details-marker{display:none}
-.faq p{color:var(--ink-2);font-size:15.5px;margin-top:8px}
+/* ---------- PLACA DA OFERTA ---------- */
+.oferta{background:var(--green);color:#f1e8d2;margin-top:40px;padding:34px 24px;border-radius:4px}
+.oferta .o-cap{font-family:"Fraunces",serif;font-style:italic;color:var(--ocre-claro);font-size:15.5px;margin-bottom:8px}
+.oferta h3{font-size:25px;font-weight:650;line-height:1.2;margin-bottom:8px}
+.oferta h3 .nome{font-style:italic;color:var(--ocre-claro)}
+.oferta .o-s{color:#d9cfb4;font-size:16px;margin-bottom:20px}
+.preco{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.preco .valor{font-family:"Fraunces",serif;font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.preco .cond{color:#a9b39b;font-size:14px}
+.inclui{list-style:none;margin:18px 0 22px}
+.inclui li{padding:9px 0;border-top:1px solid rgba(241,232,210,.14);font-size:15.5px;color:#d9cfb4}
+.inclui li b{color:#f1e8d2}
+.oferta .cta-row{display:flex;flex-direction:column;gap:10px}
+.btn-claro{background:#f1e8d2;color:var(--green)}
+.oferta .vagas{margin-top:16px;color:var(--ocre-claro);font-weight:700;font-size:14.5px}
+.oferta .garantia{margin-top:6px;color:#a9b39b;font-size:14px}
 
-/* FINAL / RODAPÉ */
-.final{text-align:left}
-footer{padding:28px 0 110px;color:var(--ink-3);font-size:13.5px;border-top:1px solid var(--line)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(14,26,19,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:10}
-.bar .b-preco{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar .b-preco small{display:block;color:var(--ink-3);font-weight:400;font-size:12px}
+/* notas (faq) */
+.notas{margin-top:20px}
+.notas details{border-bottom:1px solid var(--line);padding:15px 0}
+.notas summary{font-family:"Fraunces",serif;font-weight:650;font-size:18px;cursor:pointer;list-style:none}
+.notas summary::-webkit-details-marker{display:none}
+.notas p{color:var(--ink-2);font-size:15.5px;margin-top:7px;max-width:56ch}
+
+/* fecho */
+.fecho{padding-bottom:54px}
+.fecho .btn{margin-top:18px}
+.btn-verde{background:var(--green);color:#f4ecd9}
+footer{border-top:1px solid var(--line);padding:24px 0 118px;color:var(--ink-3);font-size:13.5px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(29,51,32,.97);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;z-index:10}
+.bar .b-preco{color:#f1e8d2;font-family:"Fraunces",serif;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .b-preco small{display:block;font-family:"Public Sans",sans-serif;font-weight:400;font-size:12px;color:#a9b39b}
 .bar .btn{flex:1;min-height:48px}
 @media (min-width:760px){
-  .hero h1{font-size:56px}
-  .hero .cta-row{flex-direction:row}
-  .prova-grid{grid-template-columns:1fr 1fr}
-  .oferta-card{padding:30px}
+  .capa h1{font-size:54px}
+  .capa .cta-row{flex-direction:row;max-width:none;justify-content:center}
+  h2{font-size:32px}
 }
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="kicker">Proibido Contar apresenta</p>
+<header class="capa">
+  <div class="capa-frame">
+    <p class="marca">Proibido Contar — contos de folclore</p>
     <h1>Seu filho dentro da lenda: <span class="nome">“O Curupira e a Helena”</span></h1>
-    <p class="sub">Um conto de folclore em vídeo onde ele é o protagonista — nome, idade e dedicatória dentro da história.</p>
+    <p class="sub">Um conto em vídeo onde ele é o protagonista — nome, idade e dedicatória escritos dentro da história.</p>
     <div class="cta-row">
-      <a class="btn btn-wa" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-      <a class="btn btn-ghost" href="#oferta">Ver como funciona</a>
+      <a class="btn btn-ocre" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      <a class="btn btn-linha" href="#capitulo-dois">Como funciona</a>
     </div>
     <p class="micro">Você aprova a prévia antes de pagar. Entrega em até 48h depois da aprovação.</p>
   </div>
@@ -143,104 +149,108 @@ footer{padding:28px 0 110px;color:var(--ink-3);font-size:13.5px;border-top:1px s
 
 <section>
   <div class="wrap">
-    <h2>O padrão é o dos vídeos do canal</h2>
-    <p class="lead">O vídeo personalizado usa o mesmo visual, a mesma narração e o mesmo cuidado dos contos do Proibido Contar — só que a história é do seu filho.</p>
-    <div class="prova-grid">
-      <a class="prova-card" href="https://www.youtube.com/watch?v=R1IXMNGzipg" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/R1IXMNGzipg/hqdefault.jpg" alt="Miniatura do vídeo do Saci no canal Proibido Contar" loading="lazy" width="480" height="360">
-        <div class="pc-body"><p class="pc-t">Saci — parte 1</p><p class="pc-s">Assistir no YouTube</p></div>
-      </a>
-      <a class="prova-card" href="https://www.youtube.com/watch?v=2SllAr8SumI" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/2SllAr8SumI/hqdefault.jpg" alt="Miniatura do vídeo do Lobisomem no canal Proibido Contar" loading="lazy" width="480" height="360">
-        <div class="pc-body"><p class="pc-t">Lobisomem — episódio 1</p><p class="pc-s">Assistir no YouTube</p></div>
-      </a>
-    </div>
-    <div class="slot" style="margin-top:14px"><strong>Em breve aqui:</strong> um vídeo personalizado de demonstração, com nome fictício, para você ver exatamente como o nome entra na história.</div>
+    <p class="cap">Capítulo primeiro</p>
+    <h2>Isto não é um brinquedo. É a história dele.</h2>
+    <p class="lead"><span class="inicial">B</span>rinquedo quebra, roupa perde, chocolate acaba. Um conto onde a criança ouve o próprio nome chamado pela mata — esse fica. O vídeo usa o mesmo visual e a mesma narração dos contos do canal Proibido Contar; a diferença é que, desta vez, o herói mora na sua casa.</p>
+
+    <figure class="placa placa-demo">
+      <div class="moldura">
+        <iframe src="https://www.youtube-nocookie.com/embed/bvSLaATw2bI" title="A mata escolheu a Gabriella — demonstração do vídeo personalizado Você dentro da lenda" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <figcaption><b>Ilustração I</b> — “A mata escolheu a Gabriella”: o primeiro vídeo personalizado, feito para os 13 anos dela. É este o produto — o nome dela dentro da lenda do Curupira. Os contos do canal estão em <a href="https://www.youtube.com/@ProibidoContar" target="_blank" rel="noopener" style="text-decoration:underline">youtube.com/@ProibidoContar</a>.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="oferta">
+<section id="capitulo-dois">
   <div class="wrap">
-    <h2>Como funciona</h2>
+    <p class="cap">Capítulo segundo</p>
+    <h2>Como a história nasce</h2>
     <div class="passos">
-      <div class="passo"><div class="n">1</div><div><p class="p-t">Você conta quem é o herói</p><p class="p-s">Nome, idade, a lenda escolhida e a dedicatória de quem presenteia. Leva 2 minutos no WhatsApp.</p></div></div>
-      <div class="passo"><div class="n">2</div><div><p class="p-t">Você aprova a prévia</p><p class="p-s">Mandamos um trecho protegido do vídeo com o nome dele na história. Só depois da sua aprovação você paga.</p></div></div>
-      <div class="passo"><div class="n">3</div><div><p class="p-t">Ele recebe a história dele</p><p class="p-s">Arquivo final em vídeo, pronto para mostrar na festa e guardar, em até 48h após a aprovação.</p></div></div>
+      <div class="passo"><div class="n">1</div><div><p class="p-t">Você conta quem é o herói</p><p class="p-s">Nome, idade, a lenda escolhida e a dedicatória de quem presenteia. Dois minutos, no WhatsApp.</p></div></div>
+      <div class="passo"><div class="n">2</div><div><p class="p-t">Você aprova a prévia</p><p class="p-s">Enviamos um trecho protegido, com o nome dele dentro da história. Só depois da sua aprovação é que você paga.</p></div></div>
+      <div class="passo"><div class="n">3</div><div><p class="p-t">A lenda chega pronta</p><p class="p-s">Arquivo final em vídeo em até 48h: para tocar na festa, guardar e rever quando ele crescer.</p></div></div>
     </div>
 
-    <h2 style="margin-top:36px">Escolha a lenda</h2>
-    <div class="lendas">
-      <span class="lenda"><b>Saci</b> — travessura e coragem</span>
-      <span class="lenda"><b>Curupira</b> — o guardião da mata</span>
-      <span class="lenda"><b>Lobisomem</b> — mistério (versão leve)</span>
-      <span class="lenda"><b>Iara</b> — o canto do rio</span>
-      <span class="lenda"><b>Boto</b> — a festa do rio</span>
-      <span class="lenda"><b>Pisadeira</b> — para os mais velhos</span>
+    <p class="cap" style="margin-top:34px">Do sumário</p>
+    <h2>Escolha a lenda</h2>
+    <div class="sumario">
+      <div class="linha"><span class="l-nome">Saci</span><span class="pontos"></span><span class="l-desc">travessura e coragem</span></div>
+      <div class="linha"><span class="l-nome">Curupira</span><span class="pontos"></span><span class="l-desc">o guardião da mata</span></div>
+      <div class="linha"><span class="l-nome">Lobisomem</span><span class="pontos"></span><span class="l-desc">mistério, em versão leve</span></div>
+      <div class="linha"><span class="l-nome">Iara</span><span class="pontos"></span><span class="l-desc">o canto do rio</span></div>
+      <div class="linha"><span class="l-nome">Boto</span><span class="pontos"></span><span class="l-desc">a festa do rio</span></div>
+      <div class="linha"><span class="l-nome">Pisadeira</span><span class="pontos"></span><span class="l-desc">para os mais velhos</span></div>
     </div>
 
-    <div class="oferta-card" style="margin-top:28px">
-      <p class="o-t">“O Curupira e a Helena” — o vídeo do seu filho</p>
-      <p class="o-s">Um presente só, com o nome dele: não é brinquedo que quebra nem roupa que perde.</p>
+    <div class="oferta">
+      <p class="o-cap">A encomenda</p>
+      <h3>“O Curupira e a <span class="nome">Helena</span>” — com o nome do seu filho</h3>
+      <p class="o-s">Um presente só no mundo: ninguém mais tem a mesma história, porque ninguém mais tem o mesmo nome dentro dela.</p>
       <div class="preco"><span class="valor">R$ 39,90</span><span class="cond">pagamento único</span></div>
       <ul class="inclui">
         <li><b>Nome, idade e dedicatória</b> escritos dentro do conto</li>
         <li><b>Prévia protegida</b> para aprovar antes de pagar</li>
-        <li><b>Mesmo padrão visual</b> dos vídeos do canal Proibido Contar</li>
+        <li><b>O padrão do canal</b> — mesmo visual e narração dos contos publicados</li>
         <li><b>Entrega em até 48h</b> após a aprovação da prévia</li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-wa" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-        <a class="btn btn-ghost" href="https://buy.stripe.com/6oU7sKaikc9zeKN0Y2ds40e" target="_blank" rel="noopener">Pagar agora no cartão</a>
+        <a class="btn btn-ocre" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+        <a class="btn btn-claro" href="https://buy.stripe.com/6oU7sKaikc9zeKN0Y2ds40e" target="_blank" rel="noopener">Pagar agora no cartão</a>
       </div>
-      <p class="vagas">Vagas desta semana: 5 (cada vídeo é feito um a um).</p>
-      <p class="garantia">Pagou pelo cartão e mudou de ideia antes da prévia? Devolvemos o valor. A prévia existe para você nunca pagar no escuro.</p>
+      <p class="vagas">Encomendas desta semana: 5 — cada vídeo é feito um a um.</p>
+      <p class="garantia">Pagou no cartão e mudou de ideia antes da prévia? Devolvemos o valor. A prévia existe para você nunca pagar no escuro.</p>
     </div>
   </div>
 </section>
 
-<section class="faq">
+<section>
   <div class="wrap">
-    <h2>Perguntas de quem presenteia</h2>
-    <details>
-      <summary>Preciso mandar foto do meu filho?</summary>
-      <p>Não é obrigatório: o nome, a idade e a dedicatória já colocam ele dentro da história. Se quiser com foto, ela entra no vídeo — e só aceitamos foto enviada pelo pai, pela mãe ou pelo responsável legal.</p>
-    </details>
-    <details>
-      <summary>E se eu não gostar da prévia?</summary>
-      <p>Você não paga. A prévia serve exatamente para isso: primeiro você vê o nome dele na história, depois decide.</p>
-    </details>
-    <details>
-      <summary>Serve para que idade?</summary>
-      <p>De 4 a 13 anos é onde a mágica pega mais forte. Para adolescentes e adultos, as lendas de mistério (Lobisomem, Pisadeira) funcionam como presente de outro tipo — pergunte no WhatsApp.</p>
-    </details>
-    <details>
-      <summary>Como recebo o vídeo?</summary>
-      <p>Arquivo em vídeo por link de download, pronto para tocar na TV da festa, no celular ou guardar. Você recebe também o link para assistir online.</p>
-    </details>
-    <details>
-      <summary>Posso postar nas minhas redes?</summary>
-      <p>Pode — o vídeo é seu. Se autorizar, ele também pode aparecer (com o primeiro nome apenas) nos canais do Proibido Contar; sem a sua autorização, nunca.</p>
-    </details>
+    <p class="cap">Notas de quem presenteia</p>
+    <h2>Perguntas antes do pedido</h2>
+    <div class="notas">
+      <details>
+        <summary>Preciso mandar foto do meu filho?</summary>
+        <p>Não é obrigatório: nome, idade e dedicatória já colocam ele dentro da história. Se quiser com foto, ela entra no vídeo — e só aceitamos foto enviada pelo pai, pela mãe ou pelo responsável legal.</p>
+      </details>
+      <details>
+        <summary>E se eu não gostar da prévia?</summary>
+        <p>Você não paga. A prévia serve exatamente para isso: primeiro você vê o nome dele na história, depois decide.</p>
+      </details>
+      <details>
+        <summary>Serve para que idade?</summary>
+        <p>Dos 4 aos 13 anos é onde a mágica pega mais forte. Para adolescentes e adultos, Lobisomem e Pisadeira viram presente de mistério — pergunte no WhatsApp.</p>
+      </details>
+      <details>
+        <summary>Como recebo o vídeo?</summary>
+        <p>Arquivo em vídeo por link, pronto para a TV da festa, o celular ou o arquivo da família — junto vai o link para assistir online.</p>
+      </details>
+      <details>
+        <summary>Posso postar nas minhas redes?</summary>
+        <p>Pode, o vídeo é seu. E, só com a sua autorização, ele pode aparecer nos canais do Proibido Contar identificado pelo primeiro nome. Sem autorização, nunca.</p>
+      </details>
+    </div>
   </div>
 </section>
 
-<section class="final">
+<section class="fecho">
   <div class="wrap">
-    <h2>O próximo aniversário pode ser uma lenda</h2>
-    <p class="lead" style="margin-bottom:20px">Chama no WhatsApp, conta quem é o herói e veja a prévia com o nome dele — antes de pagar qualquer real.</p>
-    <a class="btn btn-wa" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+    <p class="cap">Última página</p>
+    <h2>O próximo aniversário pode virar lenda</h2>
+    <p class="lead">Chame no WhatsApp, conte quem é o herói e veja a prévia com o nome dele — antes de pagar qualquer real.</p>
+    <a class="btn btn-verde" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>Você dentro da lenda — um produto do canal Proibido Contar (YouTube, TikTok e Instagram @proibidocontar). Vídeos produzidos com inteligência artificial e revisão humana, no padrão do canal.</p>
+    <p>Você dentro da lenda — um produto do canal Proibido Contar (YouTube, TikTok e Instagram). Contos produzidos com inteligência artificial e revisão humana, no padrão do canal.</p>
   </div>
 </footer>
 
 <div class="bar">
   <div class="b-preco">R$ 39,90<small>prévia antes de pagar</small></div>
-  <a class="btn btn-wa" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir o meu</a>
+  <a class="btn btn-ocre" href="https://wa.me/5511950513419?text=Ol%C3%A1!%20Quero%20um%20v%C3%ADdeo%20%22Voc%C3%AA%20dentro%20da%20lenda%22%20(R%24%2039%2C90).%20%C3%89%20presente%20para%3A%20" target="_blank" rel="noopener">Pedir o meu</a>
 </div>
 
 </body>
