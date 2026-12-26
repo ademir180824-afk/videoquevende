@@ -105,6 +105,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 118px;color:var(--ink-3);
   .capa .cta-row{flex-direction:row;max-width:none;justify-content:center}
   h2{font-size:32px}
 }
+/* captura de e-mail (T4 — Máquina de Lista Própria) */
+.captura{margin-top:26px;border:1px solid var(--line);background:var(--paper-2);border-radius:4px;padding:26px 24px}
+.captura .c-cap{font-family:"Fraunces",serif;font-style:italic;color:var(--ocre);font-size:15.5px;margin-bottom:6px}
+.captura h3{font-size:22px;font-weight:650;line-height:1.2;margin-bottom:8px}
+.captura .c-s{color:var(--ink-2);font-size:15.5px;margin-bottom:16px}
+.captura form{display:grid;gap:10px}
+.captura input[type=text],.captura input[type=email]{background:#fbf6e9;border:1px solid var(--line);border-radius:var(--r-btn);color:var(--ink);padding:13px 14px;font-size:16px;width:100%;font-family:inherit}
+.captura input:focus{border-color:var(--ocre);outline:none}
+.captura .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);line-height:1.45;cursor:pointer}
+.captura .consent input{margin-top:3px;flex:none;width:17px;height:17px;accent-color:var(--green)}
+.captura .btn{cursor:pointer;font-family:inherit}
+.captura .c-msg{font-size:14.5px;color:var(--green);min-height:1.2em;margin:0}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
@@ -177,6 +189,19 @@ footer{border-top:1px solid var(--line);padding:24px 0 118px;color:var(--ink-3);
       <p class="vagas">Encomendas desta edição: 20 mensagens — pedidos até 29/12 às 18h pra virada.</p>
       <p class="garantia">Pagou no cartão e mudou de ideia antes da prévia? Devolvemos o valor. A prévia existe para você nunca pagar no escuro.</p>
     </div>
+
+    <div class="captura">
+      <p class="c-cap">Pra não perder o prazo</p>
+      <h3>Os pedidos fecham dia 29/12 às 18h</h3>
+      <p class="c-s">Deixe seu e-mail: eu te mando os detalhes das 5 lendas e te lembro se o pedido ficar pendente — são 20 mensagens nesta edição e o prazo não volta. No máximo 2 mensagens sobre este produto. Sem spam.</p>
+      <form class="captura-form" data-produto="RP-002" data-origem="pagina_anonovo">
+        <input type="text" name="nome" placeholder="Seu nome" autocomplete="name">
+        <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required>
+        <label class="consent"><input type="checkbox" name="consentimento" required><span>Aceito receber a oferta deste produto e lembretes do meu pedido neste e-mail. Sem spam — no máximo 2 mensagens, e paro quando você pedir.</span></label>
+        <button type="submit" class="btn btn-verde">Receber os detalhes</button>
+        <p class="c-msg" role="status"></p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -230,5 +255,28 @@ footer{border-top:1px solid var(--line);padding:24px 0 118px;color:var(--ink-3);
   <a class="btn btn-ocre" href="https://wa.me/5511950513419?text=Oi!%20Vi%20a%20mensagem%20de%20Ano%20Novo%20personalizada%20%28R%24%2024%2C90%29%20e%20quero%20pedir%20a%20minha%20antes%20do%20prazo." target="_blank" rel="noopener">Pedir a minha</a>
 </div>
 
+<script>
+document.querySelectorAll('form.captura-form').forEach(function(f){
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=f.querySelector('.c-msg');
+    var email=((f.querySelector('[name=email]')||{}).value||'').trim();
+    var nome=((f.querySelector('[name=nome]')||{}).value||'').trim();
+    var consent=f.querySelector('[name=consentimento]');
+    var prodSel=f.querySelector('[name=produto]');
+    if(!email||email.indexOf('@')<1||email.indexOf('.')<0){msg.textContent='Confira o e-mail digitado, por favor.';return;}
+    if(consent&&!consent.checked){msg.textContent='Marque o aceite para eu poder te escrever.';return;}
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='Enviando…';
+    var dados=new URLSearchParams();
+    dados.set('nome',nome);dados.set('email',email);
+    dados.set('produto',f.getAttribute('data-produto')||(prodSel?prodSel.value:''));
+    dados.set('origem',f.getAttribute('data-origem')||'');
+    dados.set('consentimento','true');
+    fetch('https://hooks.zapier.com/hooks/catch/29908516/4EGRSIfAVNAtUHtk/',{method:'POST',mode:'no-cors',body:dados})
+    .then(function(){msg.textContent='Pronto! Recebi seu e-mail — os detalhes chegam por lá. Se preferir concluir agora, o botão de compra continua logo acima.';f.reset();btn.disabled=false;})
+    .catch(function(){msg.textContent='Não consegui enviar agora. Você pode chamar no WhatsApp aqui da página.';btn.disabled=false;});
+  });
+});
+</script>
 </body>
 </html>
