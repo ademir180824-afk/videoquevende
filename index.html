@@ -236,6 +236,11 @@
   .leadbox input,.leadbox select{background:var(--bg);border:1px solid var(--linha);border-radius:var(--r-btn);color:var(--ink);padding:13px 14px;font-size:1rem;width:100%;font-family:inherit}
   .leadbox input:focus,.leadbox select:focus{border-color:var(--kv);outline:none}
   .leadbox .fine{color:var(--ink-dim);font-size:.82rem}
+  /* captura de e-mail (T4 — Máquina de Lista Própria) */
+  .captura-home{margin-top:20px}
+  .leadbox label.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;line-height:1.45;cursor:pointer}
+  .leadbox label.consent input{width:17px;height:17px;flex:none;margin-top:2px;padding:0;accent-color:var(--kv)}
+  .leadbox .c-msg{min-height:1.2em;color:var(--kv-deep);font-weight:600}
   /* ===== CTA FINAL ===== */
   .final-cta .sec-title{max-width:640px}
   .final-cta p{color:var(--ink-dim);max-width:560px;margin:14px 0 28px}
@@ -655,11 +660,13 @@
     <p class="sec-sub">Manda seus dados. A gente te chama no WhatsApp, pede fotos de uma peça e diz <b>qual gancho usaria nela</b>.</p>
     <div class="leadbox">
       <!--
-        CAPTURA DE LEADS — estado atual (22/12/2026):
-        Formulário visual funcional via WhatsApp (o envio monta a mensagem e abre o wa.me).
-        PENDÊNCIA: criar o formulário no HubSpot (Forms) e substituir este bloco pelo embed oficial,
-        gravando direto no CRM. Slot reservado: #hubspot-form-slot (abaixo do form).
-        NÃO existe endpoint público documentado nas fontes até aqui — não inventar.
+        CAPTURA DE LEADS — estado atual (26/12/2026, T4):
+        Este formulário de diagnóstico segue via WhatsApp (monta a mensagem e abre o wa.me).
+        A captura por E-MAIL roda no bloco "Prefere receber por e-mail?" logo abaixo:
+        formulário próprio → webhook do Zapier → contato no HubSpot (produto/origem/consentimento),
+        sincronizado pela ferramenta captura_sync.py (T4 componente 1). O conector HubSpot não
+        expõe criação de formulários — a rota Zapier é a oficial em uso.
+        Doc: ferramentas/recuperacao/DESENHO-T4-CAPTURA.md
       -->
       <form id="lead-form">
         <label>Seu nome
@@ -684,6 +691,30 @@
         <p class="fine">Ao enviar, você é direcionado ao WhatsApp com a mensagem pronta. Leva menos de 1 minuto — sem spam e sem compromisso.</p>
       </form>
       <div id="hubspot-form-slot" hidden></div>
+    </div>
+    <div class="leadbox captura-home">
+      <span class="eyebrow on-light">Produtos da casa</span>
+      <h3>Prefere receber por e-mail?</h3>
+      <p class="fine" style="font-size:.95rem;margin-top:6px">Escolha o produto e deixe seu e-mail: você recebe os detalhes e o link seguro de compra — e um lembrete se o pedido ficar pendente. No máximo 2 mensagens sobre o produto escolhido. Sem spam.</p>
+      <form class="captura-form" data-origem="pagina_home">
+        <label>Produto
+          <select name="produto" required>
+            <option value="RP-001">Você dentro da lenda — R$ 39</option>
+            <option value="RP-002">Feliz 2027 da lenda — R$ 24,90 (pedidos até 29/12)</option>
+            <option value="RP-004">Convite Animado — R$ 39,90</option>
+            <option value="RP-005" selected>Pack do Vendedor — R$ 47</option>
+          </select>
+        </label>
+        <label>Seu nome
+          <input type="text" name="nome" autocomplete="name" placeholder="Como te chamamos?">
+        </label>
+        <label>Seu e-mail
+          <input type="email" name="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </label>
+        <label class="consent"><input type="checkbox" name="consentimento" required><span>Aceito receber a oferta deste produto e lembretes do meu pedido neste e-mail. Sem spam — no máximo 2 mensagens, e paro quando você pedir.</span></label>
+        <button class="btn btn-vio" type="submit" style="justify-content:center">Receber por e-mail</button>
+        <p class="fine c-msg" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -759,6 +790,29 @@
     window.open(linkWA(msg), "_blank");
   });
 })();
+</script>
+<script>
+document.querySelectorAll('form.captura-form').forEach(function(f){
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var msg=f.querySelector('.c-msg');
+    var email=((f.querySelector('[name=email]')||{}).value||'').trim();
+    var nome=((f.querySelector('[name=nome]')||{}).value||'').trim();
+    var consent=f.querySelector('[name=consentimento]');
+    var prodSel=f.querySelector('[name=produto]');
+    if(!email||email.indexOf('@')<1||email.indexOf('.')<0){msg.textContent='Confira o e-mail digitado, por favor.';return;}
+    if(consent&&!consent.checked){msg.textContent='Marque o aceite para eu poder te escrever.';return;}
+    var btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='Enviando…';
+    var dados=new URLSearchParams();
+    dados.set('nome',nome);dados.set('email',email);
+    dados.set('produto',f.getAttribute('data-produto')||(prodSel?prodSel.value:''));
+    dados.set('origem',f.getAttribute('data-origem')||'');
+    dados.set('consentimento','true');
+    fetch('https://hooks.zapier.com/hooks/catch/29908516/4EGRSIfAVNAtUHtk/',{method:'POST',mode:'no-cors',body:dados})
+    .then(function(){msg.textContent='Pronto! Recebi seu e-mail — os detalhes chegam por lá.';f.reset();btn.disabled=false;})
+    .catch(function(){msg.textContent='Não consegui enviar agora. Você pode chamar no WhatsApp aqui da página.';btn.disabled=false;});
+  });
+});
 </script>
 </body>
 </html>
