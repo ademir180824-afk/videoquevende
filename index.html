@@ -814,5 +814,53 @@ document.querySelectorAll('form.captura-form').forEach(function(f){
   });
 });
 </script>
+
+<!-- Funil de vendas — instrumentação própria v1.0.0 (funil.py). Sem cookies,
+     sem biblioteca de terceiros, sem dado pessoal: só evento, produto, página
+     e um ID de sessão anônimo (sessionStorage). O lead continua só pelo
+     formulário de captura, com consentimento. -->
+<script>
+(function(){
+  var HOOK='https://hooks.zapier.com/hooks/catch/29908516/2gEXpCA5YmJwPsBl/';
+  var LINKS={
+    '28EbJ04Y07Tj6eh226ds40h':'RP-005',
+    '6oUdR88acehHdGJayCds40g':'RP-001',
+    'dRm5kCcqsflL5ad9uyds40f':'RP-002',
+    '8x26oG1LOc9z6eh6imds40i':'RP-004',
+    'cNifZgduwflL8mp8quds40j':'RP-004',
+    '28E4gy6242yZcCF226ds407':'SVC-UGC-TESTE',
+    'aFadR8gGIc9z8mpgX0ds409':'SVC-UGC-MENSAL',
+    '14AfZg768c9zeKNcGKds40a':'SVC-UGC-ANUNCIOS',
+    '6oU8wObmogpP1Y136ads408':'SVC-EDICAO-ENTRADA',
+    '3cI8wO9egc9z325fSWds40c':'SVC-EDICAO-MENSAL',
+    'cNi7sK2PSflL5adeOSds40b':'SVC-CORTES-LIVE'
+  };
+  var form=document.querySelector('form.captura-form');
+  var PROD_PAGINA=(form&&form.getAttribute('data-produto'))||'home';
+  var sid='sem-storage';
+  try{
+    sid=sessionStorage.getItem('funil_sid');
+    if(!sid){sid='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);sessionStorage.setItem('funil_sid',sid);}
+  }catch(e){}
+  function enviar(tipo,produto){
+    try{
+      var d=new URLSearchParams();
+      d.set('tipo_evento',tipo);
+      d.set('produto',produto||PROD_PAGINA);
+      d.set('pagina',location.pathname);
+      d.set('sessao',sid);
+      d.set('ts',new Date().toISOString());
+      fetch(HOOK,{method:'POST',mode:'no-cors',body:d}).catch(function(){});
+    }catch(e){}
+  }
+  enviar('page_view',PROD_PAGINA);
+  document.querySelectorAll('a[href*="buy.stripe.com/"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var chave=(a.getAttribute('href').split('buy.stripe.com/')[1]||'');
+      enviar('checkout_click',LINKS[chave]||PROD_PAGINA);
+    });
+  });
+})();
+</script>
 </body>
 </html>
