@@ -270,8 +270,8 @@ document.querySelectorAll('form.captura-form').forEach(function(f){
     dados.set('nome',nome);dados.set('email',email);
     dados.set('produto',f.getAttribute('data-produto')||(prodSel?prodSel.value:''));
     dados.set('origem',f.getAttribute('data-origem')||'');
-    dados.set('consentimento','true');
-    fetch('https://hooks.zapier.com/hooks/catch/29908516/4EGRSIfAVNAtUHtk/',{method:'POST',mode:'no-cors',body:dados})
+    dados.set('consentimento','true');dados.set('tk','xwuw8G9bcV5RaIq4UVDWdMfmYw9i-nOT');
+    fetch('https://hooks.zapier.com/hooks/catch/29908516/Cya5iWF3nMLcu3T6U/',{method:'POST',mode:'no-cors',body:dados})
     .then(function(){msg.textContent='Pronto! Recebi seu e-mail — os detalhes chegam por lá. Se preferir concluir agora, o botão de compra continua logo acima.';f.reset();btn.disabled=false;})
     .catch(function(){msg.textContent='Não consegui enviar agora. Você pode chamar no WhatsApp aqui da página.';btn.disabled=false;});
   });
@@ -284,7 +284,7 @@ document.querySelectorAll('form.captura-form').forEach(function(f){
      formulário de captura, com consentimento. -->
 <script>
 (function(){
-  var HOOK='https://hooks.zapier.com/hooks/catch/29908516/2gEXpCA5YmJwPsBl/';
+  var HOOK='https://hooks.zapier.com/hooks/catch/29908516/CyVL9ajrWXRXY6YUi/';
   var LINKS={
     '28EbJ04Y07Tj6eh226ds40h':'RP-005',
     '6oUdR88acehHdGJayCds40g':'RP-001',
@@ -312,7 +312,7 @@ document.querySelectorAll('form.captura-form').forEach(function(f){
       d.set('produto',produto||PROD_PAGINA);
       d.set('pagina',location.pathname);
       d.set('sessao',sid);
-      d.set('ts',new Date().toISOString());
+      d.set('ts',new Date().toISOString());d.set('tk','xwuw8G9bcV5RaIq4UVDWdMfmYw9i-nOT');
       fetch(HOOK,{method:'POST',mode:'no-cors',body:d}).catch(function(){});
     }catch(e){}
   }
@@ -325,5 +325,83 @@ document.querySelectorAll('form.captura-form').forEach(function(f){
   });
 })();
 </script>
+
+  <!-- Captura de e-mail no checkout — v1.0.0 (29/12/2026): campo OPCIONAL acima
+       de cada botão de cartão. Vazio = comportamento idêntico ao atual.
+       Preenchido = grava o lead no fluxo de captura (webhook rotacionado, com
+       token) com produto, valor e hora, e abre o Stripe com o e-mail
+       pré-preenchido (prefilled_email). Pix no WhatsApp intocado. -->
+  <style>
+    .co-email{display:block;max-width:520px;margin:14px auto 6px;text-align:left;flex:1 1 100%}
+    .co-email span{display:block;font-size:13px;line-height:1.45;margin-bottom:6px;opacity:.85}
+    .co-email input{width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit}
+  </style>
+  <script>
+  (function(){
+    var HOOK_CAPTURA='https://hooks.zapier.com/hooks/catch/29908516/Cya5iWF3nMLcu3T6U/';
+    var TK='xwuw8G9bcV5RaIq4UVDWdMfmYw9i-nOT';
+    var LINKS={
+      '28EbJ04Y07Tj6eh226ds40h':'RP-005',
+      '6oUdR88acehHdGJayCds40g':'RP-001',
+      'dRm5kCcqsflL5ad9uyds40f':'RP-002',
+      '8x26oG1LOc9z6eh6imds40i':'RP-004',
+      'cNifZgduwflL8mp8quds40j':'RP-004',
+      '28E4gy6242yZcCF226ds407':'SVC-UGC-TESTE',
+      'aFadR8gGIc9z8mpgX0ds409':'SVC-UGC-MENSAL',
+      '14AfZg768c9zeKNcGKds40a':'SVC-UGC-ANUNCIOS',
+      '6oU8wObmogpP1Y136ads408':'SVC-EDICAO-ENTRADA',
+      '3cI8wO9egc9z325fSWds40c':'SVC-EDICAO-MENSAL',
+      'cNi7sK2PSflL5adeOSds40b':'SVC-CORTES-LIVE'
+    };
+    var form=document.querySelector('form.captura-form');
+    var PROD_PAGINA=(form&&form.getAttribute('data-produto'))||'home';
+    var ORIGEM=(form&&form.getAttribute('data-origem'))||'pagina_home';
+    function valorDe(a){
+      var el=a,i=0;
+      while(el&&i<4){
+        var txt=el.textContent||'';
+        if(txt.length<700){var m=txt.match(/R\$\s*([\d.]+,\d{2})/);if(m)return m[1];}
+        el=el.parentElement;i++;
+      }
+      return '';
+    }
+    var feitos=[];
+    document.querySelectorAll('a[href*="buy.stripe.com/"]').forEach(function(a){
+      var row=(a.closest&&a.closest('.cta-row'))||a;
+      var input=null;
+      for(var i=0;i<feitos.length;i++){ if(feitos[i][0]===row){ input=feitos[i][1]; break; } }
+      if(!input){
+        var lab=document.createElement('label');
+        lab.className='co-email';
+        var sp=document.createElement('span');
+        sp.textContent='Seu e-mail (opcional) \u2014 se o pagamento cair, te mando o link pra concluir.';
+        input=document.createElement('input');
+        input.type='email'; input.autocomplete='email'; input.placeholder='voce@exemplo.com';
+        input.setAttribute('aria-label','Seu e-mail (opcional)');
+        lab.appendChild(sp); lab.appendChild(input);
+        row.parentNode.insertBefore(lab,row);
+        feitos.push([row,input]);
+      }
+      (function(inp){
+        a.addEventListener('click',function(ev){
+          var email=(inp.value||'').trim();
+          if(!email||email.indexOf('@')<1||email.indexOf('.')<0){ return; }
+          ev.preventDefault();
+          var chave=(a.getAttribute('href').split('buy.stripe.com/')[1]||'').split('?')[0];
+          var dados=new URLSearchParams();
+          dados.set('nome',''); dados.set('email',email);
+          dados.set('produto',LINKS[chave]||PROD_PAGINA);
+          dados.set('origem',ORIGEM); dados.set('consentimento','true');
+          dados.set('tk',TK); dados.set('tipo','checkout_email');
+          dados.set('valor',valorDe(a)); dados.set('pagina',location.pathname);
+          dados.set('ts',new Date().toISOString());
+          try{ fetch(HOOK_CAPTURA,{method:'POST',mode:'no-cors',body:dados,keepalive:true}).catch(function(){}); }catch(e){}
+          var url=a.href.split('?')[0]+'?prefilled_email='+encodeURIComponent(email);
+          window.open(url,'_blank','noopener');
+        });
+      })(input);
+    });
+  })();
+  </script>
 </body>
 </html>
