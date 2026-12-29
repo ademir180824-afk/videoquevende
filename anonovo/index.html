@@ -361,7 +361,7 @@ document.querySelectorAll('form.captura-form').forEach(function(f){
       var el=a,i=0;
       while(el&&i<4){
         var txt=el.textContent||'';
-        if(txt.length<700){var m=txt.match(/R\$\s*([\d.]+,\d{2})/);if(m)return m[1];}
+        if(txt.length<700){var m=txt.match(/R\$\s*([\d.]+(?:,\d{2})?)/);if(m)return m[1];}
         el=el.parentElement;i++;
       }
       return '';
