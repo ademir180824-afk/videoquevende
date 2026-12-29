@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — VídeoQueVende</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#456818',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2ED8D',
+        'light-on-secondary-container': '#496D1C',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069DE',
+        'light-on-tertiary-container': '#ECF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#A9D477',
+        'dark-on-secondary': '#1E3700',
+        'dark-secondary-container': '#305201',
+        'dark-on-secondary-container': '#9CC56A',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#0069DE',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '31px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  
+    /* Captura de e-mail (T4) — transplantada da pagina anterior: nao quebrar o que funciona */
+    .leadbox{background:#FFFFFF;border:1px solid #E3DEEE;border-radius:16px;padding:32px;box-shadow:0 1px 2px rgba(12,11,16,.05),0 10px 30px -12px rgba(76,29,149,.14);text-align:left}
+    .leadbox h3{font-size:1.25rem;font-weight:700;color:#0C0B10;margin:0 0 4px}
+    .leadbox form{display:grid;gap:12px;margin-top:20px}
+    .leadbox label{font-size:.88rem;color:#525252;display:grid;gap:6px;font-weight:500}
+    .leadbox input,.leadbox select{background:#F7F6FB;border:1px solid #E3DEEE;border-radius:10px;color:#0C0B10;padding:13px 14px;font-size:1rem;width:100%;font-family:inherit}
+    .leadbox input:focus,.leadbox select:focus{border-color:#7C3AED;outline:none}
+    .leadbox .fine{color:#525252;font-size:.82rem}
+    .leadbox label.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;line-height:1.45;cursor:pointer}
+    .leadbox label.consent input{width:17px;height:17px;flex:none;margin-top:2px;padding:0;accent-color:#7C3AED}
+    .leadbox .c-msg{min-height:1.2em;color:#6D28D9;font-weight:600}
+    .captura-home .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;color:#6D28D9}
+    .captura-home .eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:#F43F7A;flex:none}
+    .captura-home .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-size:.95rem;font-weight:600;padding:15px 26px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+    .captura-home .btn-vio{background:linear-gradient(180deg,#8B5CF6,#6D28D9);color:#fff}
+    .captura-home .btn-vio:hover{background:linear-gradient(180deg,#9D6CFA,#7C3AED)}
+    @media (max-width:560px){.leadbox{padding:24px}}
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <a href="../" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+        </span>
+        <span class="font-headline text-headline-sm text-light-on-surface tracking-tight" data-design-text-token="headline-sm">VídeoQueVende</span>
+      </a>
+      <a href="../" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Voltar</span>
+      </a>
+    </header>
+
+    <main id="topo" class="flex-1 flex flex-col gap-section px-page-margin pt-gutter-lg pb-gutter-xl">
+      <section class="flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Política de Privacidade — VídeoQueVende / Proibido Contar</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"><strong>Quem somos:</strong> operação de produção de vídeos com inteligência artificial, registrada como MEI, responsável pelo site videoquevende, pelas páginas de produto (VídeoQueVende, Tour Imobiliário, Clínica Sem Rosto, Reels de Cardápio, Tour de Veículo, Você dentro da Lenda e produtos de ocasião) e pelo canal Proibido Contar. Nesta política, “nós” é essa operação; “você” é quem visita as páginas, pede uma amostra ou contrata um serviço.</p>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Quais dados tratamos, e para quê</h2>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md"><strong>Nome e e-mail</strong> (formulários das páginas, com sua marcação de consentimento): para responder ao seu pedido, enviar a amostra/prévia e, no máximo, 2 mensagens sobre o produto que você pediu. Base legal: consentimento (art. 7º, I, LGPD). Você pode pedir para parar a qualquer momento, no mesmo canal, e paramos.</span></li>
+          <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md"><strong>Nome, e-mail e dados do pedido</strong> (após a compra): para produzir, entregar, emitir a nota e fazer o pós-venda. Base legal: execução de contrato (art. 7º, V). Dados de cartão <strong>não passam por nós</strong>: o pagamento é processado pela Stripe ou por Pix, e não guardamos número de cartão.</span></li>
+          <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md"><strong>Fotos e vídeos que você envia</strong> (do seu produto, imóvel, veículo, prato ou da sua família, conforme o produto): usados <strong>somente</strong> para produzir o vídeo que você contratou. Base legal: execução de contrato; no caso de foto de criança, consentimento específico do pai, da mãe ou do responsável legal (art. 14).</span></li>
+          <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md"><strong>Dados profissionais públicos de empresas</strong> (prospecção comercial B2B): nome e contato profissional de quem representa uma empresa, usados para apresentar nossos serviços. Base legal: legítimo interesse (art. 7º, IX). Quem pede para não ser contatado entra na nossa lista de oposição e não recebe novas abordagens.</span></li>
+        </ul>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Foto de criança — regras específicas</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Só aceitamos foto enviada pelo pai, pela mãe ou pelo responsável legal, com confirmação escrita dessa condição salva junto ao pedido. A foto é usada <strong>só</strong> para produzir o vídeo contratado; uso em vitrine ou divulgação só acontece com autorização separada e escrita. As fotos são <strong>apagadas em até 30 dias após a entrega</strong> do vídeo final.</p>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Por quanto tempo guardamos</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Fotos e material bruto de produção: até 30 dias após a entrega. Registros de venda, notas e provas de consentimento: pelo prazo exigido por lei para documentos fiscais e defesa de direitos. Contatos comerciais que nunca responderam: até 12 meses, depois são excluídos ou anonimizados. Conversas de atendimento: enquanto forem necessárias ao atendimento e à prova do que foi combinado.</p>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Com quem compartilhamos</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Não vendemos nem alugamos dados. Usamos apenas os serviços necessários para operar: Stripe (pagamentos), Google (arquivos e e-mail), HubSpot (registro de pedidos e contatos) e Zapier (automação entre esses serviços) — cada um trata os dados sob as políticas dele, só para a finalidade desta operação.</p>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Seus direitos (art. 18 da LGPD)</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Você pode pedir, a qualquer momento e sem custo: confirmação de que tratamos seus dados; acesso aos dados; correção; exclusão (quando não houver obrigação legal de guardar); informação sobre compartilhamentos; e revogação do consentimento. <strong>Canal de direitos: WhatsApp +55 11 95051-3419 ou o e-mail da operação (ademir8818@gmail.com).</strong> Confirmamos sua identidade, respondemos à confirmação de existência/acesso em até 15 dias (art. 19) e registramos cada pedido.</p>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Segurança e incidentes</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Tratamos dados em contas com acesso restrito à operação. Se acontecer um incidente com risco relevante aos seus dados, comunicaremos a ANPD e os titulares afetados no prazo legal (3 dias úteis do conhecimento, Resolução CD/ANPD nº 15/2024).</p>
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Encarregado</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Como agente de tratamento de pequeno porte (MEI), somos dispensados de nomear um encarregado formal (Resolução CD/ANPD nº 2/2022); o canal de comunicação com os titulares é o canal de direitos acima.</p>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"><em>Última atualização: 29 de dezembro de 2026. Mudanças relevantes serão avisadas nesta página.</em></p>
+      </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant px-page-margin py-gutter-lg flex flex-col gap-gutter-xs text-center bg-light-surface">
+      <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">VídeoQueVende</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">Produtora de vídeos comerciais para TikTok Shop e marcas • Brasil</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"><a href="../" class="text-light-primary">Página inicial</a> · <a href="./" class="text-light-primary">Privacidade</a></p>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Produção diária pública: <a href="https://www.youtube.com/@ProibidoContar" target="_blank" rel="noopener" class="text-light-primary">@ProibidoContar</a> (YouTube) · <a href="https://www.tiktok.com/@proibidocontar7" target="_blank" rel="noopener" class="text-light-primary">@proibidocontar7</a> (TikTok)</p>
+    </footer>
+
+  </div>
+
+  <script>
+  (function(){
+    var NUMERO = "5511950513419"; // WhatsApp público de cadastros da VídeoQueVende
+    var params = new URLSearchParams(window.location.search);
+    var origem = params.get("utm_source") || params.get("origem") || "";
+    function linkWA(msg){
+      var texto = msg;
+      if (origem) texto += "\n(origem: " + origem + ")";
+      return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto);
+    }
+    document.querySelectorAll("[data-wa]").forEach(function(el){
+      el.setAttribute("href", linkWA(el.getAttribute("data-msg") || "Olá! Vi a página da VídeoQueVende."));
+    });
+  })();
+  </script>
+</body>
+</html>
